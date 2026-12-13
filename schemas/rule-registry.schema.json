@@ -39,7 +39,9 @@
           "status": { "type": "string" },
           "standard_section": { "type": "string" },
           "cap_key": { "type": ["string", "null"] },
-          "confidence_policy": { "type": "string" }
+          "confidence_policy": { "type": "string" },
+          "title": { "type": "string" },
+          "speakable": { "type": "string" }
         }
       }
     }

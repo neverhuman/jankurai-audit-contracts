@@ -18,5 +18,9 @@ log "required lane: contract-drift controls"
 require_tool node
 node --test scripts/contract-drift.test.mjs
 
+log "required lane: validate emitted sidecars and reject missing evidence"
+require_tool python3
+node --test scripts/sidecars.test.mjs
+
 log "required lane: jq empty schemas/*.json"
 jq empty schemas/*.json

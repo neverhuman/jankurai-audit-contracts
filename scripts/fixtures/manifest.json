@@ -1,0 +1,10 @@
+{
+  "auditor_binary_sha256": "sha256:bdba285575b558a26d243318e230aeff84a5dca47921acc95ecb7ad37d4a5b7d",
+  "auditor_version": "1.8.0",
+  "files": {
+    "evidence.json": "sha256:4c05a2a717bc4a892869d951510c1110ed10fcc8e96a08139bd2383884e7ffad",
+    "hub-summary.json": "sha256:b072852d74627eefe9c8d8e9692a50dd915d31dc911f96cc88e89680b2a45902"
+  },
+  "report_fingerprint": "sha256:7e437f8b2e0370bb8a26ef4d8bced422409348302e473fd4330f90a18cb573bf",
+  "schema": "jankurai.evidence/v1"
+}

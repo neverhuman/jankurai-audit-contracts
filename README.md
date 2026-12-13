@@ -18,7 +18,8 @@ This repository supplies artifact schemas and compatibility fixtures to
 [Jankurai](https://github.com/neverhuman/jankurai). Start at the hub for binary
 installation, your first audit, or the complete family build.
 
-Install Node.js **24**, Git, and `jq`, then validate the schemas and CI controls:
+Install Node.js **24**, Git, `jq`, and Python 3 with the system
+`jsonschema` package supporting Draft 2020-12. Run the offline checks with
 
 ```sh
 bash scripts/ci-local.sh required

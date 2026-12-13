@@ -9,7 +9,7 @@ those proofs.
 
 | Lane | Command | What it proves |
 | --- | --- | --- |
-| required | `bash scripts/ci-local.sh required` | every schema under `schemas/` is well-formed JSON |
+| required | `bash scripts/ci-local.sh required` | JSON syntax, sidecar validation and rejection tests |
 | fast | `bash scripts/ci-local.sh fast` | required lane plus the jankurai self-audit |
 | audit | `bash scripts/ci-local.sh audit` | jankurai audit writes `repo-score` artifacts |
 | gates | `bash scripts/ci-local.sh gates` | required -> fast -> audit, the full local gate |
@@ -17,6 +17,19 @@ those proofs.
 The same lanes are exposed through the root [`Justfile`](../Justfile)
 (`just fast`, `just check`, `just audit`) and run unchanged in CI via
 `ops/ci/<lane>.sh`, so a green local gate means a green CI run.
+
+## Evidence compatibility
+
+The offline test in `scripts/sidecars.test.mjs` uses Draft 2020-12 and verifies the
+file hashes from the producer manifest. The fixtures came from a read-only,
+advisory 1.8.0 candidate audit of Contracts commit `2e12396` with
+`--emit-evidence`. They exercise the wire format only. A valid example
+does not grant release or merge approval.
+
+Fleet writes `subject.repo`, input and policy fingerprints, top-level
+`explain` and a dated proof. The older `subject.repo_name` shape still
+requires `inputs.freshness`. Hub readers use `score_freshness`. The producer
+enforces the separate 4 KiB byte limit on the serialized summary.
 
 ## Fast lane
 

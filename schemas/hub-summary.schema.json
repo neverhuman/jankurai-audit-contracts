@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jankurai.dev/schemas/hub-summary.schema.json",
+  "title": "jankurai hub summary sidecar (<=4 KiB)",
+  "type": "object",
+  "required": [
+    "name",
+    "path",
+    "score",
+    "raw",
+    "caps",
+    "hard_findings",
+    "hl_level",
+    "top_findings",
+    "top_tool_opportunities",
+    "dirty_files",
+    "dirty_files_known",
+    "score_freshness",
+    "fix_queue_len",
+    "findings_by_severity"
+  ],
+  "properties": {
+    "id": { "type": ["string", "null"] },
+    "name": { "type": "string" },
+    "path": { "type": "string" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "raw": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "caps": { "type": "array", "items": { "type": "string" } },
+    "hard_findings": { "type": "integer", "minimum": 0 },
+    "hl_level": { "type": "string" },
+    "top_findings": { "type": "array", "items": { "type": "string" } },
+    "top_tool_opportunities": { "type": "array", "items": { "type": "string" } },
+    "version": { "type": ["string", "null"] },
+    "branch": { "type": ["string", "null"] },
+    "head_sha": { "type": ["string", "null"] },
+    "dirty_files": { "type": "integer", "minimum": 0 },
+    "dirty_files_known": { "type": "boolean" },
+    "score_freshness": { "enum": ["fresh", "cached", "stale"] },
+    "ci_configured": { "type": "boolean" },
+    "last_commit_epoch": { "type": ["integer", "null"] },
+    "last_binary_epoch": { "type": ["integer", "null"] },
+    "last_tests_epoch": { "type": ["integer", "null"] },
+    "host": { "type": ["string", "null"] },
+    "freshness": { "type": ["string", "null"] },
+    "decision": { "type": ["string", "null"] },
+    "minimum_score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+    "score_delta": { "type": ["integer", "null"] },
+    "weakest_dimension": {
+      "type": ["object", "null"],
+      "required": ["id", "score"],
+      "properties": {
+        "id": { "type": "string" },
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "fix_queue_len": { "type": "integer", "minimum": 0 },
+    "findings_by_severity": {
+      "type": "object",
+      "required": ["critical", "high", "medium", "low", "info"],
+      "properties": {
+        "critical": { "type": "integer", "minimum": 0 },
+        "high": { "type": "integer", "minimum": 0 },
+        "medium": { "type": "integer", "minimum": 0 },
+        "low": { "type": "integer", "minimum": 0 },
+        "info": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "auditor_version": { "type": ["string", "null"] },
+    "auditor_binary_sha256": { "type": ["string", "null"] },
+    "generated_at_epoch": { "type": ["integer", "null"] },
+    "speakable": { "type": ["string", "null"], "maxLength": 300 }
+  }
+}

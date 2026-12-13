@@ -2,8 +2,8 @@
   "workspace": "jankurai-contracts",
   "tests": {
     "schemas/": {
-      "command": "jq empty schemas/*.json",
-      "purpose": "verify every JSON Schema under schemas/ stays well-formed JSON"
+      "command": "bash scripts/ci-local.sh required",
+      "purpose": "check all schemas and validate emitted sidecars"
     },
     "contracts/": {
       "command": "bash scripts/ci-local.sh required",

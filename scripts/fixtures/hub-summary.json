@@ -1,0 +1,44 @@
+{
+  "name": ".",
+  "path": ".",
+  "score": 90,
+  "raw": 90,
+  "caps": [],
+  "hard_findings": 0,
+  "hl_level": "HL1",
+  "top_findings": [
+    "medium security .jeryu/ci.toml: `Security and supply-chain posture` scored 66 below the standard floor of 85",
+    "medium proof Justfile: `Build speed signals` scored 60 below the standard floor of 85",
+    "medium context README.md: README has no quick-start (install / getting-started) section, so the first-run path is undocumented"
+  ],
+  "top_tool_opportunities": [],
+  "branch": "codex/jarvis-1.8-source",
+  "head_sha": "2e12396",
+  "dirty_files": 0,
+  "last_commit_epoch": 1797130174,
+  "last_tests_epoch": 1797130222,
+  "host": "forge",
+  "ci_configured": false,
+  "score_freshness": "fresh",
+  "id": ".",
+  "dirty_files_known": true,
+  "decision": "advisory",
+  "minimum_score": 85,
+  "score_delta": 0,
+  "weakest_dimension": {
+    "id": "Build speed signals",
+    "score": 60
+  },
+  "fix_queue_len": 3,
+  "findings_by_severity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 3,
+    "low": 0,
+    "info": 0
+  },
+  "auditor_version": "1.8.0",
+  "auditor_binary_sha256": "sha256:bdba285575b558a26d243318e230aeff84a5dca47921acc95ecb7ad37d4a5b7d",
+  "generated_at_epoch": 1797134523,
+  "speakable": "Score 90, advisory. Weakest area is Build speed signals at 60."
+}

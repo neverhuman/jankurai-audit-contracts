@@ -1,0 +1,78 @@
+{
+  "schema": "jankurai.evidence/v1",
+  "subject": {
+    "repo": ".",
+    "head_sha": "2e123969aa533b5ad40a12f13cdf4f1eb787718d",
+    "dirty_worktree_known": true,
+    "dirty_worktree": false
+  },
+  "producer": {
+    "auditor_version": "1.8.0",
+    "auditor_binary_sha256": "sha256:bdba285575b558a26d243318e230aeff84a5dca47921acc95ecb7ad37d4a5b7d",
+    "standard_version": "0.9.0",
+    "schema_version": "1.9.0"
+  },
+  "inputs": {
+    "input_fingerprint": "sha256:4d7850a953488ff9e5c8d09731d347987fd6736c35d03efb2dc46d0462f5d5d9",
+    "policy_fingerprint": "sha256:6921f1ac40eaf4d7e0e53fe9fa72f3bb2587cf7e8d911f1af179f164eb6a4d71",
+    "scope_mode": "full",
+    "policy_path": "./agent/audit-policy.toml",
+    "minimum_score": 85
+  },
+  "result": {
+    "score": 90,
+    "raw_score": 90,
+    "decision": "advisory",
+    "passed": true,
+    "hard_findings": 0,
+    "soft_findings": 3,
+    "caps_applied": [],
+    "score_delta": 0,
+    "weakest_dimension": {
+      "id": "Build speed signals",
+      "score": 60
+    },
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 3,
+      "low": 0,
+      "info": 0
+    },
+    "speakable": "Score 90, advisory. Weakest area is Build speed signals at 60."
+  },
+  "explain": [
+    {
+      "severity": "medium",
+      "hardness": "soft",
+      "category": "security",
+      "check_id": "HLT-016-SUPPLY-CHAIN-DRIFT:security",
+      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
+      "fingerprint": "sha256:1b85ef8efe38c7f2388f7eeda6cca288af112e6553e630a2c57fb906c0cac257",
+      "summary": "Security and supply-chain posture scored 66 below the standard floor of 85"
+    },
+    {
+      "severity": "medium",
+      "hardness": "soft",
+      "category": "proof",
+      "check_id": "HLT-018-PERF-CONCURRENCY-DRIFT:proof",
+      "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
+      "fingerprint": "sha256:28477a1aff2eb66c8859ffdef94a9106da585473f9fac3b7648105b425617870",
+      "summary": "Build speed signals scored 60 below the standard floor of 85"
+    },
+    {
+      "severity": "medium",
+      "hardness": "soft",
+      "category": "context",
+      "check_id": "HLT-047-CANONICAL-README:context",
+      "rule_id": "HLT-047-CANONICAL-README",
+      "fingerprint": "sha256:eab1c5749e5a2a966a7b6c062599aa7b7ca6f07c780c7fe5b978e46f7ee14298",
+      "summary": "README has no quick-start (install getting-started) section, so the first-run path is undocumented"
+    }
+  ],
+  "proof": {
+    "report_fingerprint": "sha256:7e437f8b2e0370bb8a26ef4d8bced422409348302e473fd4330f90a18cb573bf",
+    "report_sha256": "sha256:8a81fa873bec1219ffaf4e4de482471ae168f33d3f1fa6b74e101ce05856d3b5",
+    "generated_at": "1797134523"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jankurai.dev/schemas/jankurai.evidence.v1.schema.json",
+  "title": "jankurai.evidence/v1 sidecar",
+  "type": "object",
+  "required": ["schema", "subject", "producer", "inputs", "result", "proof"],
+  "if": { "properties": { "subject": { "required": ["repo"] } } },
+  "then": {
+    "required": ["explain"],
+    "properties": {
+      "subject": { "not": { "required": ["repo_name"] } },
+      "inputs": { "required": ["input_fingerprint", "policy_fingerprint"] },
+      "proof": {
+        "required": ["report_fingerprint", "generated_at"],
+        "properties": { "report_fingerprint": { "$ref": "#/$defs/digest" } }
+      },
+      "result": {
+        "properties": {
+          "findings_by_severity": {
+            "required": ["critical", "high", "medium", "low", "info"],
+            "additionalProperties": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "subject": { "required": ["repo_name"] },
+      "inputs": { "required": ["freshness"] }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+  },
+  "properties": {
+    "schema": { "const": "jankurai.evidence/v1" },
+    "subject": {
+      "type": "object",
+      "required": ["dirty_worktree_known"],
+      "properties": {
+        "repo": { "type": "string", "minLength": 1 },
+        "repo_name": { "type": "string" },
+        "head_sha": { "type": ["string", "null"] },
+        "branch": { "type": ["string", "null"] },
+        "dirty_worktree_known": { "type": "boolean" },
+        "dirty_worktree": { "type": ["boolean", "null"] }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "required": ["auditor_version", "standard_version", "schema_version"],
+      "properties": {
+        "auditor_version": { "type": "string" },
+        "auditor_binary_sha256": { "anyOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }] },
+        "standard_version": { "type": "string" },
+        "schema_version": { "type": "string" },
+        "generated_at_epoch": { "type": ["integer", "null"] }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["scope_mode"],
+      "properties": {
+        "input_fingerprint": { "$ref": "#/$defs/digest" },
+        "policy_fingerprint": { "$ref": "#/$defs/digest" },
+        "policy_path": { "type": "string" },
+        "base_ref": { "type": "string" },
+        "minimum_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "scope_mode": { "type": "string" },
+        "freshness": { "type": "string" }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["score", "raw_score", "caps_applied", "findings_by_severity", "speakable"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "raw_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "decision": { "type": ["string", "null"] },
+        "passed": { "type": ["boolean", "null"] },
+        "minimum_score": { "type": ["integer", "null"] },
+        "score_delta": { "type": ["integer", "null"] },
+        "hard_findings": { "type": ["integer", "null"] },
+        "soft_findings": { "type": ["integer", "null"] },
+        "caps_applied": { "type": "array", "items": { "type": "string" } },
+        "weakest_dimension": { "type": ["object", "null"] },
+        "findings_by_severity": { "type": "object" },
+        "speakable": { "type": "string", "maxLength": 300 },
+        "explain": { "type": "array" }
+      }
+    },
+    "explain": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["severity", "hardness", "category", "check_id", "fingerprint", "summary"],
+        "properties": {
+          "severity": { "type": "string" },
+          "hardness": { "type": "string" },
+          "category": { "type": "string" },
+          "check_id": { "type": "string" },
+          "rule_id": { "type": "string" },
+          "fingerprint": { "$ref": "#/$defs/digest" },
+          "summary": { "type": "string", "maxLength": 160 }
+        }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "properties": {
+        "generated_at": { "type": "string", "minLength": 1 },
+        "report_sha256": { "anyOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }] },
+        "report_fingerprint": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
